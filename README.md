@@ -1,6 +1,6 @@
 # sd2snes+ Link Bridge — substituto do Link no computador
 
-Aplicativo de desktop para **Android 7+, Linux (.deb/.rpm), Windows e macOS** que substitui o
+Aplicativo de desktop para **Android 7+, Linux (.deb/.rpm), Windows 7/10 e macOS** que substitui o
 dongle ESP32-S3 nas funções online do SD2SNES/FXPAK Pro. O QUsb2Snes v0.7.42 é
 obrigatório e está incluído em `vendor/qusb2snes/` e nos pacotes; o QFile2Snes
 continua opcional para transferências manuais. Veja o guia completo em
