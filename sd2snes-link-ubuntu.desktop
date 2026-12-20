@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=sd2snes+ Link (Ubuntu)
+Comment=Ponte USB experimental: rede virtual, RetroAchievements, Satellaview, nuvem, patches e firmware
+Exec=sd2snes-link-ubuntu
+Icon=sd2snes-link-ubuntu
+Terminal=false
+Categories=Utility;Emulator;
+StartupNotify=true
