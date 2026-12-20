@@ -17,15 +17,14 @@ completo do cartão. Gravações no cartão SD real fazem backup automático loc
 arquivos que serão sobrescritos; ainda assim, recomenda-se fazer o backup do cartão
 antes da primeira gravação. Pacotes gerados em `dist/packages/`:
 
-- `sd2snes-link-ubuntu_0.27.0_amd64.deb`
-- `sd2snes-link-ubuntu-0.27.0-1.x86_64.rpm`
-- `sd2snes-link-ubuntu-0.27.0-Windows-Setup.exe`
-- `sd2snes-link-ubuntu-0.27.0-Windows-Portable.zip`
-- `sd2snes-link-ubuntu-0.27.0-macOS.zip`
+- `sd2snes-link_0.27.0_amd64.deb`
+- `sd2snes-link-0.27.0-1.x86_64.rpm`
+- `sd2snes-link-0.27.0-Windows-Setup.exe`
+- `sd2snes-link-0.27.0-Windows-Portable.zip`
+- `sd2snes-link-0.27.0-macOS.zip`
 - `SHA256SUMS`
 
-**Validação já relatada pelo usuário na TV:** a rede virtual
-`Ubuntu-USB-Experimental` apareceu no menu Wi-Fi. A tela de atualizações mostrou
+A tela de atualizações mostrou
 `sd2snes 3.0.1 (atualizado)` e `Link v0.1 (não foi possível verificar)` com a
 versão anterior do host; a resposta atual usa `0.27.0` para que o menu reconheça
 os recursos de lista RetroAchievements (requisito 0.20+), LED, nuvem e QR code.
