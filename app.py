@@ -10,7 +10,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, scrolledtext, ttk
 
-from ubuntu_setup import validate
+from ubuntu_setup import network_name, validate
 from virtual_wifi import SSID, run
 from ra_backend import RAAccount
 from bsx_backend import BSXBackend
@@ -44,6 +44,16 @@ class App:
                   "fazem backup local antes de sobrescrever e exigem write_to_cartridge=true. "
                   "Não é acesso IP geral no cartucho.",
                   wraplength=600, foreground="#a05200").pack(anchor="w", pady=(0, 12))
+        try:
+            initial_ssid = network_name(load_config())
+        except (OSError, ValueError, TypeError):
+            initial_ssid = SSID
+        network_row = ttk.Frame(main)
+        network_row.pack(fill="x", pady=(0, 10))
+        ttk.Label(network_row, text="Nome da rede virtual:").pack(side="left")
+        self.network_var = tk.StringVar(value=initial_ssid)
+        ttk.Entry(network_row, textvariable=self.network_var, width=28).pack(side="left", padx=8)
+        ttk.Label(network_row, text="até 32 caracteres ASCII", foreground="#666666").pack(side="left")
         ttk.Label(main, textvariable=self.state, wraplength=600).pack(anchor="w", pady=(0, 10))
         buttons = ttk.Frame(main)
         buttons.pack(fill="x")
@@ -70,6 +80,7 @@ class App:
             return
         try:
             config = load_config()
+            config["network_name"] = self.network_var.get()
             validate(config)
         except (OSError, ValueError, TypeError) as exc:
             messagebox.showerror("Configuração inválida", str(exc))
@@ -87,19 +98,18 @@ class App:
         self.start_button.configure(state="disabled")
         self.stop_button.configure(state="normal")
         self.state.set("Iniciando — serviços online executados pelo notebook, não pelo cartucho.")
-        self.worker = threading.Thread(target=self._work, args=(config["qusb2snes_url"],), daemon=True)
+        self.worker = threading.Thread(target=self._work, args=(config,), daemon=True)
         self.worker.start()
 
-    def _work(self, url: str):
+    def _work(self, config: dict):
         # Never redirect global stdout/stderr from a worker; only this UI uses the queue.
         try:
-            config = load_config()
-            account = RAAccount(bool(config.get("online_features", {}).get("retroachievements", False)))
             features = config.get("online_features", {})
+            account = RAAccount(bool(features.get("retroachievements", False)))
             bsx = BSXBackend(bool(features.get("satellaview", False)))
             cloud = CloudBackend(bool(features.get("cloud_saves", False)),
                                  bool(features.get("downloads", False)))
-            run(url, None, SSID, 0.5, self.stop_event,
+            run(config["qusb2snes_url"], None, network_name(config), 0.5, self.stop_event,
                 log=lambda text: self.events.put(("log", text)),
                 account=account, hardcore=False, bsx=bsx, cloud=cloud,
                 write_to_cartridge=bool(config.get("write_to_cartridge", False)))

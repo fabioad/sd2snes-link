@@ -11,9 +11,25 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent
 DEFAULT_CONFIG = PROJECT / "config.json"
 FEATURES = frozenset(("retroachievements", "cloud_saves", "downloads", "satellaview", "updates"))
+DEFAULT_NETWORK_NAME = "sd2snes-link"
+
+
+def network_name(config: dict) -> str:
+    value = config.get("network_name", DEFAULT_NETWORK_NAME)
+    if not isinstance(value, str):
+        raise ValueError("network_name deve ser texto")
+    if any(ord(ch) < 32 or ord(ch) >= 127 for ch in value):
+        raise ValueError("network_name deve usar somente caracteres ASCII imprimíveis")
+    name = value.strip()
+    if not name:
+        raise ValueError("network_name não pode ficar vazio")
+    if len(name) > 32:
+        raise ValueError("network_name deve ter até 32 caracteres ASCII")
+    return name
 
 
 def validate(config: dict) -> None:
+    network_name(config)
     if config.get("qusb2snes_url") != "ws://127.0.0.1:23074":
         raise ValueError("somente a API local do QUsb2Snes na porta 23074 é aceita")
     if config.get("usb_owner") != "QUsb2Snes" or config.get("file_manager") != "QFile2Snes":

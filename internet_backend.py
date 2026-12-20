@@ -29,7 +29,7 @@ class Release:
 def _json_get(url: str, *, opener=urlopen) -> dict:
     if url != RELEASE_URL:
         raise ValueError("Destino de atualização não permitido")
-    request = Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "sd2snes-link-ubuntu-prototype/0.1"})
+    request = Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "sd2snes-link-prototype/0.1"})
     with opener(request, timeout=8) as response:
         if response.geturl() != RELEASE_URL:
             raise ValueError("Redirecionamento inesperado na consulta de atualização")

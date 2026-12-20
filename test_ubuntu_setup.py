@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from ubuntu_setup import validate
+from ubuntu_setup import network_name, validate
 
 
 class SetupTest(unittest.TestCase):
@@ -32,6 +32,21 @@ class SetupTest(unittest.TestCase):
         self.config["qusb2snes_url"] = "ws://0.0.0.0:23074"
         with self.assertRaises(ValueError):
             validate(self.config)
+
+    def test_network_name_defaults_and_custom(self):
+        config = dict(self.config)
+        del config["network_name"]
+        self.assertEqual(network_name(config), "sd2snes-link")
+        validate(config)
+        config["network_name"] = "Minha Rede"
+        self.assertEqual(network_name(config), "Minha Rede")
+        validate(config)
+
+    def test_network_name_rejects_invalid(self):
+        for value in ("", "   ", "x" * 33, "Rede-ç", "Rede\n", 123):
+            self.config["network_name"] = value
+            with self.assertRaises(ValueError):
+                validate(self.config)
 
 
 if __name__ == "__main__":

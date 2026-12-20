@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-APP="$HERE/sd2snes-link-ubuntu.app"
-DEST="/Applications/sd2snes-link-ubuntu.app"
+APP="$HERE/sd2snes-link.app"
+DEST="/Applications/sd2snes-link.app"
 if [ ! -d "$APP" ]; then
-  echo "sd2snes-link-ubuntu.app nao encontrado nesta pasta."
+  echo "sd2snes-link.app nao encontrado nesta pasta."
   read -r -p "Pressione Enter para fechar..."
   exit 1
 fi

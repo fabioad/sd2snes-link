@@ -31,13 +31,13 @@ fi
 [ -d vendor/qusb2snes/macos/QUsb2Snes.app ] || { echo "vendor/qusb2snes/macos/QUsb2Snes.app ausente" >&2; exit 1; }
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-APP="$STAGE/package/sd2snes-link-ubuntu.app"
+APP="$STAGE/package/sd2snes-link.app"
 RES="$APP/Contents/Resources"
 mkdir -p "$APP/Contents/MacOS" "$RES/app/build" "$RES/app/site-packages" "$RES/app/certs" \
          "$RES/runtime-x86_64" "$RES/runtime-arm64" "$RES/qusb2snes"
 cp packaging/macos/Info.plist "$APP/Contents/Info.plist"
-cp packaging/macos/launcher.sh "$APP/Contents/MacOS/sd2snes-link-ubuntu"
-chmod 755 "$APP/Contents/MacOS/sd2snes-link-ubuntu"
+cp packaging/macos/launcher.sh "$APP/Contents/MacOS/sd2snes-link"
+chmod 755 "$APP/Contents/MacOS/sd2snes-link"
 # Código Python do projeto
 for f in *.py; do
   case "$f" in test_*.py) continue ;; esac
@@ -64,11 +64,11 @@ cp MANUAL_INSTALACAO.md THIRD_PARTY_NOTICES.md "$STAGE/package/"
 cp packaging/macos/Instalar.command "$STAGE/package/"
 cp -a LICENSES "$STAGE/package/"
 mkdir -p dist/macos
-rm -rf dist/macos/sd2snes-link-ubuntu.app dist/macos/package
-cp -a "$APP" dist/macos/sd2snes-link-ubuntu.app
+rm -rf dist/macos/sd2snes-link.app dist/macos/package
+cp -a "$APP" dist/macos/sd2snes-link.app
 cp -a "$STAGE/package" dist/macos/package
 mkdir -p dist/packages
-rm -f "dist/packages/sd2snes-link-ubuntu-${VERSION}-macOS.zip"
-(cd dist/macos/package && zip -q -r -y "$ROOT/dist/packages/sd2snes-link-ubuntu-${VERSION}-macOS.zip" .)
-ls -lh "dist/packages/sd2snes-link-ubuntu-${VERSION}-macOS.zip"
+rm -f "dist/packages/sd2snes-link-${VERSION}-macOS.zip"
+(cd dist/macos/package && zip -q -r -y "$ROOT/dist/packages/sd2snes-link-${VERSION}-macOS.zip" .)
+ls -lh "dist/packages/sd2snes-link-${VERSION}-macOS.zip"
 du -sh dist/macos/package

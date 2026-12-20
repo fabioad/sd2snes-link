@@ -54,7 +54,7 @@ def _bundled_qusb2snes() -> list[str | Path]:
             if candidate.is_dir():
                 found.append(candidate)
                 break
-        shared = Path("/usr/share/sd2snes-link-ubuntu/qusb2snes")
+        shared = Path("/usr/share/sd2snes-link/qusb2snes")
         if shared.is_dir() and shared not in found:
             found.append(shared)
     return found

@@ -1,9 +1,9 @@
 Unicode True
 !ifndef STAGE_DIR
-  !define STAGE_DIR "dist/windows/sd2snes-link-ubuntu"
+  !define STAGE_DIR "dist/windows/sd2snes-link"
 !endif
 !ifndef OUTFILE
-  !define OUTFILE "dist/packages/sd2snes-link-ubuntu-0.27.0-Windows-Setup.exe"
+  !define OUTFILE "dist/packages/sd2snes-link-0.27.0-Windows-Setup.exe"
 !endif
 !ifndef VERSION
   !define VERSION "0.27.0"
@@ -11,7 +11,7 @@ Unicode True
 
 Name "sd2snes+ Link Bridge"
 OutFile "${OUTFILE}"
-InstallDir "$LOCALAPPDATA\Programs\sd2snes-link-ubuntu"
+InstallDir "$LOCALAPPDATA\Programs\sd2snes-link"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
@@ -25,22 +25,22 @@ Section "Aplicativo (inclui QUsb2Snes)"
   File /r "${STAGE_DIR}\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateDirectory "$SMPROGRAMS\sd2snes+ Link Bridge"
-  CreateShortCut "$SMPROGRAMS\sd2snes+ Link Bridge\sd2snes+ Link Bridge.lnk" "$INSTDIR\sd2snes-link-ubuntu.exe"
+  CreateShortCut "$SMPROGRAMS\sd2snes+ Link Bridge\sd2snes+ Link Bridge.lnk" "$INSTDIR\sd2snes-link.exe"
   CreateShortCut "$SMPROGRAMS\sd2snes+ Link Bridge\Desinstalar.lnk" "$INSTDIR\Uninstall.exe"
-  CreateShortCut "$DESKTOP\sd2snes+ Link Bridge.lnk" "$INSTDIR\sd2snes-link-ubuntu.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "DisplayName" "sd2snes+ Link Bridge"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "Publisher" "sd2snes+ Link Bridge"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "InstallLocation" "$INSTDIR"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "UninstallString" '"$INSTDIR\Uninstall.exe"'
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "DisplayIcon" "$INSTDIR\sd2snes-link-ubuntu.exe"
-  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "NoModify" 1
-  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu" "NoRepair" 1
+  CreateShortCut "$DESKTOP\sd2snes+ Link Bridge.lnk" "$INSTDIR\sd2snes-link.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "DisplayName" "sd2snes+ Link Bridge"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "Publisher" "sd2snes+ Link Bridge"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "DisplayIcon" "$INSTDIR\sd2snes-link.exe"
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "NoModify" 1
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link" "NoRepair" 1
 SectionEnd
 
 Section "Uninstall"
   Delete "$DESKTOP\sd2snes+ Link Bridge.lnk"
   RMDir /r "$SMPROGRAMS\sd2snes+ Link Bridge"
   RMDir /r "$INSTDIR"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link-ubuntu"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\sd2snes-link"
 SectionEnd

@@ -18,12 +18,12 @@ trap 'rm -rf "$STAGE"' EXIT
 cp packaging/config.release.json "$STAGE/config.json"
 rm -rf dist/linux
 mkdir -p dist/linux
-"$PYINSTALLER" --noconfirm --clean --onedir --name sd2snes-link-ubuntu \
+"$PYINSTALLER" --noconfirm --clean --onedir --name sd2snes-link \
   --add-data "$ROOT/build/librcheevos.so:build" \
   --add-data "$ROOT/config.example.json:." \
   --add-data "$STAGE/config.json:." \
   --hidden-import websockets --hidden-import websockets.sync.client \
   --distpath "$ROOT/dist/linux" --workpath "$STAGE/work" --specpath "$STAGE/spec" \
   "$ROOT/app.py"
-ls -lh dist/linux/sd2snes-link-ubuntu/sd2snes-link-ubuntu
-du -sh dist/linux/sd2snes-link-ubuntu
+ls -lh dist/linux/sd2snes-link/sd2snes-link
+du -sh dist/linux/sd2snes-link

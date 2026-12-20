@@ -55,7 +55,7 @@ from bsx_backend import (
 ROOT = Path(__file__).resolve().parent
 WIFI_ADDRESS = 0xFF4000
 HOST_ADDRESS = NETBLK_ADDRESS + 448
-SSID = "Ubuntu-USB-Experimental"
+SSID = "sd2snes-link"
 IP = "10.0.0.2"  # display-only; NOT an IP assigned to the cartridge
 HOST_VERSION = "0.27.0"  # menu needs >= 0.20 for RA lists; host features parsed as 0.x
 SCAN, STATUS, CONNECT, FORGET = 1, 2, 3, 4
@@ -2362,7 +2362,7 @@ def main():
     parser = argparse.ArgumentParser(description="Ponte USB experimental para o sd2snes+")
     parser.add_argument("--enable-experimental-ui", action="store_true", help="Permite gravar respostas voláteis no cartucho")
     parser.add_argument("--device", help="Dispositivo da API usb2snes (se houver mais de um)")
-    parser.add_argument("--ssid", default=SSID, help="Nome ASCII da rede virtual (máximo 32 bytes)")
+    parser.add_argument("--ssid", default=None, help="Nome ASCII da rede virtual (padrão: network_name do config)")
     parser.add_argument("--interval", type=float, default=0.5)
     parser.add_argument("--hardcore", action="store_true", help="Sessões RetroAchievements em hardcore")
     args = parser.parse_args()
@@ -2371,16 +2371,17 @@ def main():
     if args.interval < 0.25:
         parser.error("O intervalo mínimo é 0,25 s")
     config = _load_config()
-    from ubuntu_setup import validate
+    from ubuntu_setup import network_name, validate
 
     validate(config)
+    ssid = args.ssid if args.ssid is not None else network_name(config)
     features = config.get("online_features", {})
     account = RAAccount(bool(features.get("retroachievements", False)))
     bsx = BSXBackend(bool(features.get("satellaview", False)))
     cloud = CloudBackend(bool(features.get("cloud_saves", False)),
                          bool(features.get("downloads", False)))
     try:
-        run(config["qusb2snes_url"], args.device, args.ssid, args.interval,
+        run(config["qusb2snes_url"], args.device, ssid, args.interval,
             account=account, hardcore=args.hardcore, bsx=bsx, cloud=cloud,
             write_to_cartridge=bool(config.get("write_to_cartridge", False)))
     except KeyboardInterrupt:

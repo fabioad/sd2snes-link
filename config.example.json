@@ -2,6 +2,7 @@
   "qusb2snes_url": "ws://127.0.0.1:23074",
   "usb_owner": "QUsb2Snes",
   "file_manager": "QFile2Snes",
+  "network_name": "sd2snes-link",
   "start_automatically": false,
   "write_to_cartridge": false,
   "online_features": {

@@ -53,30 +53,30 @@ e foi incluído sem modificações.
 
 Pacotes gerados:
 
-- `sd2snes-link-ubuntu_0.27.0_amd64.deb`
-- `sd2snes-link-ubuntu-0.27.0-1.x86_64.rpm`
+- `sd2snes-link_0.27.0_amd64.deb`
+- `sd2snes-link-0.27.0-1.x86_64.rpm`
 
 Instalação do `.deb`:
 
 ```bash
-sudo apt install ./sd2snes-link-ubuntu_0.27.0_amd64.deb
+sudo apt install ./sd2snes-link_0.27.0_amd64.deb
 ```
 
 Instalação do `.rpm`:
 
 ```bash
-sudo dnf install ./sd2snes-link-ubuntu-0.27.0-1.x86_64.rpm
-# ou: sudo rpm -Uvh ./sd2snes-link-ubuntu-0.27.0-1.x86_64.rpm
+sudo dnf install ./sd2snes-link-0.27.0-1.x86_64.rpm
+# ou: sudo rpm -Uvh ./sd2snes-link-0.27.0-1.x86_64.rpm
 ```
 
 O que é instalado:
 
-- `/usr/bin/sd2snes-link-ubuntu` — atalho de linha de comando/menu
-- `/usr/lib/sd2snes-link-ubuntu/` — aplicativo autocontido (Python + Tcl/Tk +
+- `/usr/bin/sd2snes-link` — atalho de linha de comando/menu
+- `/usr/lib/sd2snes-link/` — aplicativo autocontido (Python + Tcl/Tk +
   `librcheevos.so`)
-- `/usr/share/applications/sd2snes-link-ubuntu.desktop` — entrada no menu
-- `/usr/share/sd2snes-link-ubuntu/qusb2snes/QUsb2Snes-v0.7.42-x86_64.flatpak`
-- `/usr/share/doc/sd2snes-link-ubuntu/` — este manual e avisos de terceiros
+- `/usr/share/applications/sd2snes-link.desktop` — entrada no menu
+- `/usr/share/sd2snes-link/qusb2snes/QUsb2Snes-v0.7.42-x86_64.flatpak`
+- `/usr/share/doc/sd2snes-link/` — este manual e avisos de terceiros
 
 ### QUsb2Snes no Linux
 
@@ -86,7 +86,7 @@ incluído (é necessário ter o Flatpak e o runtime KDE indicado pelo próprio
 Flatpak, baixado do Flathub):
 
 ```bash
-flatpak install --user /usr/share/sd2snes-link-ubuntu/qusb2snes/QUsb2Snes-v0.7.42-x86_64.flatpak
+flatpak install --user /usr/share/sd2snes-link/qusb2snes/QUsb2Snes-v0.7.42-x86_64.flatpak
 flatpak run fr.nyo.QUsb2Snes
 ```
 
@@ -104,7 +104,7 @@ sudo usermod -aG dialout "$USER"
 Abra **sd2snes+ Link (Ubuntu)** no menu de aplicativos ou rode:
 
 ```bash
-sd2snes-link-ubuntu
+sd2snes-link
 ```
 
 Na janela, clique em **Iniciar teste da ponte** e confirme o aviso. Se o
@@ -114,29 +114,29 @@ cartucho e se `ws://127.0.0.1:23074` está ativo.
 
 Diretório de dados no Linux:
 
-- Configuração: `~/.config/sd2snes-link-ubuntu/config.json`
-- Backups locais: `~/.config/sd2snes-link-ubuntu/backups/`
-- Conta nuvem: `~/.config/sd2snes-link-ubuntu/cloud_account.json` (modo 600)
-- Conta RetroAchievements: `~/.config/sd2snes-link-ubuntu/ra_account.json`
-- Estado Satellaview: `~/.config/sd2snes-link-ubuntu/bsx_state.json`
-- Sincronização nuvem: `~/.config/sd2snes-link-ubuntu/cloud_sync.json`
+- Configuração: `~/.config/sd2snes-link/config.json`
+- Backups locais: `~/.config/sd2snes-link/backups/`
+- Conta nuvem: `~/.config/sd2snes-link/cloud_account.json` (modo 600)
+- Conta RetroAchievements: `~/.config/sd2snes-link/ra_account.json`
+- Estado Satellaview: `~/.config/sd2snes-link/bsx_state.json`
+- Sincronização nuvem: `~/.config/sd2snes-link/cloud_sync.json`
 
 ## 4. Windows (10/11 64-bit)
 
 Pacotes gerados:
 
-- `sd2snes-link-ubuntu-0.27.0-Windows-Setup.exe` — instalador gráfico
-- `sd2snes-link-ubuntu-0.27.0-Windows-Portable.zip` — versão portátil
+- `sd2snes-link-0.27.0-Windows-Setup.exe` — instalador gráfico
+- `sd2snes-link-0.27.0-Windows-Portable.zip` — versão portátil
 
 Instalação:
 
-1. Execute `sd2snes-link-ubuntu-0.27.0-Windows-Setup.exe` (instala em
-   `%LOCALAPPDATA%\Programs\sd2snes-link-ubuntu`, sem exigir administrador) e
+1. Execute `sd2snes-link-0.27.0-Windows-Setup.exe` (instala em
+   `%LOCALAPPDATA%\Programs\sd2snes-link`, sem exigir administrador) e
    abra o atalho criado no Menu Iniciar/Área de Trabalho.
    Como o executável não é assinado digitalmente, o SmartScreen pode mostrar um
    aviso: clique em **Mais informações → Executar assim mesmo**.
 2. Na versão portátil, extraia o `.zip` e execute
-   `sd2snes-link-ubuntu.exe`. Mantenha a pasta `QUsb2Snes` ao lado do
+   `sd2snes-link.exe`. Mantenha a pasta `QUsb2Snes` ao lado do
    executável; o aplicativo inicia `QUsb2Snes\QUsb2Snes.exe` automaticamente se
    ele ainda não estiver rodando.
 3. No primeiro uso do QUsb2Snes, conclua o assistente escolhendo **SD2Snes**.
@@ -148,8 +148,8 @@ Instalação:
 
 Diretório de dados no Windows:
 
-- Configuração e backups: `%APPDATA%\sd2snes-link-ubuntu\`
-  (normalmente `C:\Users\<Usuário>\AppData\Roaming\sd2snes-link-ubuntu\`)
+- Configuração e backups: `%APPDATA%\sd2snes-link\`
+  (normalmente `C:\Users\<Usuário>\AppData\Roaming\sd2snes-link\`)
 - Inclui `config.json`, `backups\`, `cloud_account.json`, `ra_account.json`,
   `bsx_state.json` e `cloud_sync.json`.
 
@@ -157,9 +157,9 @@ Diretório de dados no Windows:
 
 Pacote gerado:
 
-- `sd2snes-link-ubuntu-0.27.0-macOS.zip`
+- `sd2snes-link-0.27.0-macOS.zip`
 
-O `.zip` contém `sd2snes-link-ubuntu.app`, `Instalar.command` e o QUsb2Snes
+O `.zip` contém `sd2snes-link.app`, `Instalar.command` e o QUsb2Snes
 incluído dentro do app (também disponível em `vendor/qusb2snes/macos/`).
 
 Instalação:
@@ -167,10 +167,10 @@ Instalação:
 1. Extraia o `.zip` (duplo clique no Finder).
 2. Dê duplo clique em `Instalar.command`. Ele copia o aplicativo para
    `/Applications`, remove o atributo de quarentena e abre o app. Se preferir,
-   arraste `sd2snes-link-ubuntu.app` para **Aplicativos** manualmente.
+   arraste `sd2snes-link.app` para **Aplicativos** manualmente.
    Como o app não é assinado/notarizado, na primeira abertura use
    **clique com o botão direito → Abrir** (ou execute
-   `xattr -dr com.apple.quarantine /Applications/sd2snes-link-ubuntu.app`).
+   `xattr -dr com.apple.quarantine /Applications/sd2snes-link.app`).
 3. O aplicativo abre o `QUsb2Snes.app` incluído automaticamente (ou o que
    estiver em `/Applications`). No primeiro uso do QUsb2Snes, conclua o
    assistente escolhendo **SD2Snes** e permita o acesso ao dispositivo USB/serial
@@ -184,19 +184,34 @@ rede local na primeira execução — permita para o aplicativo e para o QUsb2Sn
 
 Diretório de dados no macOS:
 
-- Configuração e backups: `~/Library/Application Support/sd2snes-link-ubuntu/`
+- Configuração e backups: `~/Library/Application Support/sd2snes-link/`
 - Inclui `config.json`, `backups/`, `cloud_account.json`, `ra_account.json`,
   `bsx_state.json` e `cloud_sync.json`.
+
+## 5.1 Android (USB OTG)
+
+Pacote gerado:
+
+- `sd2snes-link-0.27.0-Android.apk`
+
+Instale o APK (Android 7.0+ com suporte a USB OTG) e conecte o SD2SNES/FXPAK Pro
+por um cabo USB OTG. Ao tocar em **Iniciar ponte**, autorize o acesso ao
+dispositivo USB. O aplicativo inicia internamente um servidor local compatível
+com o QUsb2Snes sobre a porta serial do cartucho, portanto não é preciso instalar
+o QUsb2Snes no telefone. Use somente com o SNES no menu e com backup do cartão
+SD antes de qualquer gravação. O campo **Nome da rede** define a rede virtual
+exibida no menu Wi-Fi.
 
 ## 6. Primeiro uso e recursos
 
 Com o cartucho no menu do SD2SNES/FXPAK Pro (não durante uma partida):
 
 1. Abra o QUsb2Snes e confirme que o dispositivo SD2Snes aparece conectado.
-2. Abra o `sd2snes-link-ubuntu` e clique em **Iniciar teste da ponte**.
+2. Abra o `sd2snes-link` e clique em **Iniciar teste da ponte**.
 3. No menu do cartucho, use as telas normalmente:
-   - **Wi-Fi**: rede virtual `Ubuntu-USB-Experimental` (não é internet IP real;
-     o cartucho continua sem IP geral).
+   - **Wi-Fi**: rede virtual com nome definido em `network_name` no `config.json`
+     (padrão `sd2snes-link`, até 32 caracteres ASCII) ou no campo **Nome da rede
+     virtual** da janela (não é internet IP real; o cartucho continua sem IP geral).
    - **RetroAchievements**: login/logout, placar, jogo atual, lista e conquistas
      em jogo (`librcheevos` avalia os frames; login fica no computador).
    - **Satellaview**: transmissões e agenda da GamesDB; escolha de fonte e
@@ -245,12 +260,12 @@ sempre `false`; o aplicativo nunca se registra para iniciar sozinho.
 
 ## 8. Repositório Git e compilação
 
-O diretório `sd2snes-link-ubuntu-git/` contém o código-fonte, testes, scripts de
+O diretório `sd2snes-link-git/` contém o código-fonte, testes, scripts de
 empacotamento, manual, bibliotecas `librcheevos` pré-compiladas e o QUsb2Snes
 incluído em `vendor/qusb2snes/`. Para enviar ao GitHub/GitLab:
 
 ```bash
-cd sd2snes-link-ubuntu-git
+cd sd2snes-link-git
 git init -b main
 git add .
 git commit -m "sd2snes+ Link Bridge 0.27.0"

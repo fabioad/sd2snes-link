@@ -17,15 +17,15 @@ completo do cartão. Gravações no cartão SD real fazem backup automático loc
 arquivos que serão sobrescritos; ainda assim, recomenda-se fazer o backup do cartão
 antes da primeira gravação. Pacotes gerados em `dist/packages/`:
 
-- `sd2snes-link-ubuntu_0.27.0_amd64.deb`
-- `sd2snes-link-ubuntu-0.27.0-1.x86_64.rpm`
-- `sd2snes-link-ubuntu-0.27.0-Windows-Setup.exe`
-- `sd2snes-link-ubuntu-0.27.0-Windows-Portable.zip`
-- `sd2snes-link-ubuntu-0.27.0-macOS.zip`
+- `sd2snes-link_0.27.0_amd64.deb`
+- `sd2snes-link-0.27.0-1.x86_64.rpm`
+- `sd2snes-link-0.27.0-Windows-Setup.exe`
+- `sd2snes-link-0.27.0-Windows-Portable.zip`
+- `sd2snes-link-0.27.0-macOS.zip`
+- `sd2snes-link-0.27.0-Android.apk`
 - `SHA256SUMS`
 
-**Validação já relatada pelo usuário na TV:** a rede virtual
-`Ubuntu-USB-Experimental` apareceu no menu Wi-Fi. A tela de atualizações mostrou
+**Validação já relatada pelo usuário na TV:** a rede virtual apareceu no menu Wi-Fi. A tela de atualizações mostrou
 `sd2snes 3.0.1 (atualizado)` e `Link v0.1 (não foi possível verificar)` com a
 versão anterior do host; a resposta atual usa `0.27.0` para que o menu reconheça
 os recursos de lista RetroAchievements (requisito 0.20+), LED, nuvem e QR code.
@@ -53,7 +53,7 @@ o cartão e não instala firmware.
 ### Aplicativo gráfico (Linux, Windows e macOS)
 
 Abra pelo menu de aplicativos **sd2snes+ Link (Ubuntu)** no Linux, pelo atalho do
-instalador no Windows ou por `sd2snes-link-ubuntu.app` no macOS. No código-fonte
+instalador no Windows ou por `sd2snes-link.app` no macOS. No código-fonte
 também é possível executar `python3 app.py`. Abrir a janela **não conecta nem grava**
 no cartucho; o aplicativo tenta abrir o QUsb2Snes incluído se ele ainda não estiver
 ativo. O botão *Iniciar teste da ponte* exige confirmação, opera apenas com o SNES
@@ -61,9 +61,9 @@ no menu e mostra os eventos. *Parar* ou fechar a janela termina a ponte; o QUsb2
 e o QFile2Snes continuam independentes. Não compartilha internet IP geral com o
 SNES: os serviços online são executados pelo computador usando a internet do
 notebook. Configuração e backups ficam no diretório de dados do usuário
-(`~/.config/sd2snes-link-ubuntu` no Linux,
-`%APPDATA%\sd2snes-link-ubuntu` no Windows e
-`~/Library/Application Support/sd2snes-link-ubuntu` no macOS).
+(`~/.config/sd2snes-link` no Linux,
+`%APPDATA%\sd2snes-link` no Windows e
+`~/Library/Application Support/sd2snes-link` no macOS).
 
 `config.json` prepara somente o lado do computador. Mantém o QUsb2Snes e o
 QFile2Snes como estão, sem iniciar processo em segundo plano. Todos os cinco
@@ -84,7 +84,7 @@ bash packaging/build_windows.sh   # requer Wine com Python/PyInstaller
 bash packaging/build_macos.sh     # bundle universal x86_64/arm64 com QUsb2Snes
 ```
 
-O diretório pronto para envio ao Git é `../sd2snes-link-ubuntu-git/`, com código,
+O diretório pronto para envio ao Git é `../sd2snes-link-git/`, com código,
 testes, scripts, manual, bibliotecas `librcheevos` e QUsb2Snes incluído em
 `vendor/qusb2snes/` (Flatpak Linux, pasta Windows e app macOS).
 
@@ -92,7 +92,8 @@ testes, scripts, manual, bibliotecas `librcheevos` e QUsb2Snes incluído em
 
 O menu Wi-Fi é uma interface para o host USB, não um rádio do cartucho. O script
 `virtual_wifi.py` responde a STATUS, SCAN, CONNECT e FORGET via QUsb2Snes: a rede
-aberta `Ubuntu-USB-Experimental` aparece no menu e a seleção pode mostrar um IP
+aberta com o nome escolhido pelo usuário (`sd2snes-link` por padrão) aparece no
+menu e a seleção pode mostrar um IP
 **meramente ilustrativo**. O SNES não recebe interface IP, DNS, roteamento ou
 conexão direta à internet. O script não configura hotspot ou NAT no NetworkManager.
 As gravações são voláteis e limitadas aos blocos pertencentes ao host
@@ -103,15 +104,30 @@ Inicie manualmente somente com o SNES no menu, nunca durante um jogo, com o
 QUsb2Snes já em execução e após verificar o backup:
 
 ```bash
-cd ~/sd2snes-link-ubuntu
+cd ~/sd2snes-link
 python3 virtual_wifi.py --enable-experimental-ui
 ```
 
-No SNES, abra *Menu principal › Link › Wi-Fi › Procurar redes* e selecione
-`Ubuntu-USB-Experimental`. Pare com Ctrl-C. Não há autostart; se não quiser tocar
+O nome da rede vem de `network_name` no `config.json` (padrão `sd2snes-link`, até
+32 caracteres ASCII) e também pode ser alterado no campo **Nome da rede virtual** da
+janela ou por `--ssid "Meu Nome"` na linha de comando. No SNES, abra *Menu principal ›
+Link › Wi-Fi › Procurar redes* e selecione a rede exibida. Pare com Ctrl-C. Não há autostart; se não quiser tocar
 no console agora, **não rode esse comando**. Ao sair, o firmware remove o estado
 temporário do host após ficar sem comandos USB por um tempo; o QUsb2Snes continua
 pronto para o QFile2Snes. Se outro Link estiver presente, o script recusa o teste.
+
+### Android (USB OTG)
+
+O APK `sd2snes-link-0.27.0-Android.apk` embute Python 3.12 (Chaquopy) e um servidor
+WebSocket compatível com o QUsb2Snes em `127.0.0.1:23074`. O acesso ao cartucho é
+feito diretamente pelo USB OTG do Android (CDC ACM), usando as mesmas operações
+`DeviceList`, `Attach`, `GetAddress`, `PutAddress`, `GetFile`, `PutFile`, `List`,
+`MakeDir` e `Remove` do QUsb2Snes — não é necessário instalar o QUsb2Snes no
+telefone. O nome da rede virtual é configurável na tela inicial (padrão
+`sd2snes-link`). O APK é gerado com `bash packaging/build_android.sh` e é assinado
+com a chave de depuração; no Android é preciso autorizar o acesso USB ao SD2SNES.
+A avaliação de conquistas RetroAchievements durante jogos ainda depende de uma
+compilação Android de `librcheevos` (conta, placar e lista funcionam sem ela).
 
 ### Firmware
 
@@ -263,7 +279,7 @@ não o instala. É uma prova isolada de que o notebook alcança um serviço onli
 **não demonstra** internet geral no SNES.
 
 ```bash
-cd ~/sd2snes-link-ubuntu
+cd ~/sd2snes-link
 python3 ubuntu_setup.py
 python3 -m unittest -v
 ```

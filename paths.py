@@ -8,7 +8,7 @@ import shutil
 import sys
 from pathlib import Path
 
-APP_NAME = "sd2snes-link-ubuntu"
+APP_NAME = "sd2snes-link"
 
 
 def resource_dir() -> Path:
