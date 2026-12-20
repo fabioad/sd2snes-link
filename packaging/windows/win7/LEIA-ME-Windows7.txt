@@ -1,0 +1,18 @@
+sd2snes+ Link Bridge - pacote para Windows 7 SP1 (64 bits)
+==========================================================
+
+Este pacote usa Python 3.8.10 (última linha oficial com suporte ao
+Windows 7), PyInstaller 5.13.2 e QUsb2Snes 0.7.23.3 (Qt 5.15).
+
+Requisitos:
+- Windows 7 SP1 de 64 bits.
+- O Universal C Runtime (ucrtbase + api-ms-win-crt-*) e as DLLs do
+  Visual C++ Runtime 2015-2019 (msvcp140/vcruntime140) já são incluídas
+  junto ao aplicativo e ao QUsb2Snes (redistribuição app-local).
+- Se o sistema ainda assim solicitar api-ms-win-crt-runtime-l1-1-0.dll,
+  execute como administrador o pacote incluído em PREREQUISITOS\
+  Windows6.1-KB3118401-x64.msu.
+
+Uso:
+- Execute sd2snes-link.exe. O aplicativo inicia o QUsb2Snes incluído.
+- Faça backup do cartão SD antes de qualquer gravação.

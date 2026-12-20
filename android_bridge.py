@@ -39,6 +39,16 @@ def _prepare_environment(state_dir: str) -> None:
     cert = Path(state_dir) / "cacert.pem"
     if cert.exists():
         os.environ["SSL_CERT_FILE"] = str(cert)
+    try:
+        from java import jclass
+
+        native_dir = jclass("org.sd2sneslink.bridge.UsbSerialBridge").getNativeLibraryDir()
+        if native_dir:
+            library = Path(str(native_dir)) / "librcheevos.so"
+            if library.exists():
+                os.environ["SD2SNES_LINK_RCHEEVOS_LIB"] = str(library)
+    except Exception:
+        pass
 
 
 def _ensure_config(state_dir: str) -> None:

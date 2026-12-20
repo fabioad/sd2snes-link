@@ -59,6 +59,11 @@ def backup_dir() -> Path:
 
 
 def rcheevos_library() -> Path:
+    override = os.environ.get("SD2SNES_LINK_RCHEEVOS_LIB")
+    if override:
+        candidate = Path(override)
+        if candidate.exists():
+            return candidate
     build = resource_dir() / "build"
     names = ("librcheevos.so", "librcheevos.dylib", "librcheevos.dll")
     for name in names:

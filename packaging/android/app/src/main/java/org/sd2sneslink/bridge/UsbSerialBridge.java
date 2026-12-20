@@ -28,6 +28,11 @@ public final class UsbSerialBridge {
         appContext = context.getApplicationContext();
     }
 
+    public static String getNativeLibraryDir() {
+        if (appContext == null) return "";
+        return appContext.getApplicationInfo().nativeLibraryDir;
+    }
+
     private static UsbDevice findSerialDevice(UsbManager manager) {
         UsbDevice fallback = null;
         for (UsbDevice device : manager.getDeviceList().values()) {

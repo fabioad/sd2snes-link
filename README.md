@@ -21,6 +21,8 @@ antes da primeira gravação. Pacotes gerados em `dist/packages/`:
 - `sd2snes-link-0.27.0-1.x86_64.rpm`
 - `sd2snes-link-0.27.0-Windows-Setup.exe`
 - `sd2snes-link-0.27.0-Windows-Portable.zip`
+- `sd2snes-link-0.27.0-Windows7-Setup.exe`
+- `sd2snes-link-0.27.0-Windows7-Portable.zip`
 - `sd2snes-link-0.27.0-macOS.zip`
 - `sd2snes-link-0.27.0-Android.apk`
 - `SHA256SUMS`
@@ -72,6 +74,16 @@ recursos de `online_features` estão ligados; `config.example.json` mantém
 gerados incluem `config.json` com `write_to_cartridge: true` (gravações sempre
 precedidas de backup local dos arquivos existentes). `start_automatically`
 continua `false`. `ubuntu_setup.py` valida a configuração sem conectar ao cartucho.
+
+### Windows 7 SP1
+
+O pacote `Windows7` usa Python 3.8.10, PyInstaller 5.13.2 e QUsb2Snes 0.7.23.3
+(Qt 5.15), com suporte ao Windows 7 SP1 64 bits. Ele inclui o Universal C Runtime
+(`ucrtbase.dll` e `api-ms-win-crt-*.dll`) e as DLLs do Visual C++ Runtime app-local,
+além do pacote Microsoft KB3118401 em `PREREQUISITOS/` como alternativa de
+instalação caso o sistema ainda não tenha o UCRT. Gere com
+`bash packaging/build_windows7.sh` (requer Python 3.8 no Wine com PyInstaller
+5.13.2 e websockets 12.0).
 
 ### Empacotamento e repositório Git
 
@@ -126,8 +138,8 @@ feito diretamente pelo USB OTG do Android (CDC ACM), usando as mesmas operaçõe
 telefone. O nome da rede virtual é configurável na tela inicial (padrão
 `sd2snes-link`). O APK é gerado com `bash packaging/build_android.sh` e é assinado
 com a chave de depuração; no Android é preciso autorizar o acesso USB ao SD2SNES.
-A avaliação de conquistas RetroAchievements durante jogos ainda depende de uma
-compilação Android de `librcheevos` (conta, placar e lista funcionam sem ela).
+O APK inclui `librcheevos.so` compilada para Android (`arm64-v8a` e `x86_64`),
+usada pela avaliação de conquistas RetroAchievements durante os jogos.
 
 ### Firmware
 

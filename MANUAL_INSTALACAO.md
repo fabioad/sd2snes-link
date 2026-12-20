@@ -127,6 +127,8 @@ Pacotes gerados:
 
 - `sd2snes-link-0.27.0-Windows-Setup.exe` — instalador gráfico
 - `sd2snes-link-0.27.0-Windows-Portable.zip` — versão portátil
+- `sd2snes-link-0.27.0-Windows7-Setup.exe` — instalador para Windows 7 SP1 64 bits
+- `sd2snes-link-0.27.0-Windows7-Portable.zip` — portátil para Windows 7 SP1 64 bits
 
 Instalação:
 
@@ -152,6 +154,21 @@ Diretório de dados no Windows:
   (normalmente `C:\Users\<Usuário>\AppData\Roaming\sd2snes-link\`)
 - Inclui `config.json`, `backups\`, `cloud_account.json`, `ra_account.json`,
   `bsx_state.json` e `cloud_sync.json`.
+
+## 4.1 Windows 7 SP1 (64 bits)
+
+Pacotes gerados:
+
+- `sd2snes-link-0.27.0-Windows7-Setup.exe` — instalador gráfico
+- `sd2snes-link-0.27.0-Windows7-Portable.zip` — versão portátil
+
+Esta variante é compilada com Python 3.8.10, PyInstaller 5.13.2 e
+QUsb2Snes 0.7.23.3 (Qt 5.15). Requer Windows 7 SP1 de 64 bits e o Universal
+C Runtime (KB2999226). O pacote já inclui o `ucrtbase.dll`, os
+`api-ms-win-crt-*.dll` e as DLLs do Visual C++ Runtime app-local; se mesmo assim
+faltar `api-ms-win-crt-runtime-l1-1-0.dll`, execute como administrador o pacote
+incluído em `PREREQUISITOS\Windows6.1-KB3118401-x64.msu`.
+Use somente com o SNES no menu e faça backup do cartão SD antes de gravar.
 
 ## 5. macOS (Intel e Apple Silicon, macOS 11+)
 
